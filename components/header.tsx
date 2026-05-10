@@ -81,30 +81,30 @@ export function Header() {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1 xl:gap-2 flex-1 justify-center">
-              {navLinks.map((link, idx) => (
-                <div key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={`relative inline-block px-4 py-2 text-sm lg:text-base rounded-full transition-all duration-200 whitespace-nowrap ${
-                      isActive(link.href)
-                        ? "text-primary font-semibold bg-primary/10"
-                        : "text-gray-500 font-medium hover:text-primary hover:bg-gray-100"
-                    }`}
-                  >
-                    {isActive(link.href) && (
-                      <motion.div
-                        className="absolute inset-0 bg-primary/10 rounded-full -z-10"
-                        layoutId="navbar-indicator"
-                        transition={{
-                          type: "spring",
-                          stiffness: 300,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                    {link.label}
-                  </Link>
-                </div>
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative px-4 py-2 text-sm lg:text-base transition-colors duration-200 whitespace-nowrap ${
+                    isActive(link.href)
+                      ? "text-primary font-semibold"
+                      : "text-gray-500 font-medium hover:text-primary"
+                  }`}
+                >
+                  {link.label}
+                  {isActive(link.href) && (
+                    <motion.span
+                      layoutId="underline"
+                      className="absolute left-0 bottom-0 right-0 h-[3px] rounded-full"
+                      style={{ backgroundColor: "#1f3d2f" }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 30,
+                      }}
+                    />
+                  )}
+                </Link>
               ))}
             </nav>
 
